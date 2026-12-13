@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>윤서원 | Yoon Seowon</title>
+  <meta name="description" content="윤서원 | 우석대학교 약학과 · 서울시립대학교 세무학과(졸) · 전주시 청년희망도시 정책위원회 부위원장" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="윤서원 | Yoon Seowon" />
+  <meta property="og:description" content="우석대학교 약학과 · 전) 검찰 수사관 · 전주시 청년희망도시 정책위원회 부위원장" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --card: #FFFFFF;
+      --navy: #1E3354;
+      --text: #2C2C2C;
+      --muted: #6B7280;
+      --gold: #C8B699;
+      --border: #EAE5DC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 28px 16px 48px;
+    }
+
+    /* 언어 전환 표시 제어 */
+    body:not(.lang-en) .en {
+      display: none;
+    }
+
+    body.lang-en .ko {
+      display: none;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* 상단 프로필 카드 */
+    .header-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 44px 24px 28px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(30, 51, 84, 0.04);
+      margin-bottom: 18px;
+    }
+
+    /* 언어 전환 토글 버튼 */
+    .lang-switch {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: inline-flex;
+      background: #F4F1EC;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .avatar-wrap {
+      width: 116px;
+      height: 142px;
+      margin: 0 auto 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--gold);
+      overflow: hidden;
+      background: #F2EFE9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 24px;
+      letter-spacing: 0.05em;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 58%;
+      display: block;
+    }
+
+    .name-ko {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.12em;
+      margin-bottom: 2px;
+    }
+
+    body.lang-en .name-ko {
+      letter-spacing: 0.04em;
+    }
+
+    .name-en {
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+    }
+
+    .affiliation {
+      font-size: 14.5px;
+      color: var(--text);
+      font-weight: 500;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .role {
+      font-size: 14px;
+      color: var(--navy);
+      font-weight: 600;
+      margin-bottom: 22px;
+      word-break: keep-all;
+    }
+
+    .contact-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+      border: 1px solid var(--navy);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--navy);
+      border: 1px solid var(--navy);
+    }
+
+    /* 섹션 카드 */
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 22px;
+      box-shadow: 0 4px 20px rgba(30, 51, 84, 0.04);
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.2em;
+      text-align: center;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      border-bottom: 1.5px solid var(--gold);
+    }
+
+    .profile-group {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #F2EFE9;
+    }
+
+    body.lang-en .profile-group {
+      grid-template-columns: 60px 1fr;
+    }
+
+    .profile-group:first-of-type {
+      padding-top: 0;
+    }
+
+    .profile-group:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .group-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      padding-top: 1px;
+    }
+
+    body.lang-en .group-label {
+      font-size: 13.2px;
+    }
+
+    .group-content ul {
+      list-style: none;
+    }
+
+    .group-content li {
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 5px;
+      word-break: keep-all;
+    }
+
+    .group-content li:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight {
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .sub-list {
+      margin-top: 4px;
+      padding-left: 2px;
+      color: var(--muted);
+      font-size: 13.2px;
+    }
+
+    /* 수상 내역 리스트 */
+    .award-list {
+      list-style: none;
+    }
+
+    .award-item {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #F2EFE9;
+      align-items: baseline;
+    }
+
+    .award-item:first-child {
+      padding-top: 0;
+    }
+
+    .award-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .award-date {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .award-body {
+      font-size: 13.8px;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .award-title {
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .award-major .award-title {
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .award-org {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* 기사 및 칼럼 링크 카드 */
+    .article-link {
+      display: block;
+      text-decoration: none;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #FCFBF9;
+      margin-bottom: 10px;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .article-link:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-link:hover {
+      border-color: var(--navy);
+      transform: translateY(-1px);
+    }
+
+    .article-meta {
+      font-size: 12px;
+      color: var(--navy);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .article-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 상단 프로필 -->
+    <header class="header-card">
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" id="btn-ko" onclick="setLang('ko')">KR</button>
+        <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+
+      <div class="avatar-wrap">
+        <img src="profile.jpg" alt="윤서원 프로필 사진" onerror="this.style.display='none'; this.parentElement.innerText='YSW';" />
+      </div>
+
+      <h1 class="name-ko">
+        <span class="ko">윤 서 원</span>
+        <span class="en">Yoon Seowon</span>
+      </h1>
+      <p class="name-en">
+        <span class="ko">Yoon Seowon</span>
+        <span class="en">윤 서 원</span>
+      </p>
+
+      <p class="affiliation">
+        <span class="ko">우석대학교 약학과 · 서울시립대학교 세무학과(졸)</span>
+        <span class="en">College of Pharmacy, Woosuk University · B.A. in Taxation, University of Seoul</span>
+      </p>
+      <p class="role">
+        <span class="ko">전주시 청년희망도시 정책위원회 부위원장</span>
+        <span class="en">Vice Chair, Youth Hope City Policy Committee, Jeonju City</span>
+      </p>
+
+      <div class="contact-row">
+        <button type="button" class="btn btn-primary" onclick="downloadVCard()">
+          <span class="ko">연락처 저장</span>
+          <span class="en">Save Contact</span>
+        </button>
+        <a href="tel:010-9431-2997" class="btn btn-outline">
+          <span class="ko">전화 연결</span>
+          <span class="en">Call</span>
+        </a>
+        <a href="mailto:swaniyoon@gmail.com" class="btn btn-outline">
+          <span class="ko">이메일</span>
+          <span class="en">Email</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- 주요 이력 -->
+    <section class="section-card">
+      <h2 class="section-title">PROFILE</h2>
+
+      <div class="profile-group">
+        <div class="group-label">
+          <span class="ko">경력</span>
+          <span class="en">Career</span>
+        </div>
+        <div class="group-content">
+          <ul>
+            <li class="highlight">
+              <span class="ko">전) 검찰 수사관 (2018.08. ~ 2024.04.)</span>
+              <span class="en">Former Prosecution Investigator, Prosecution Service of Korea (2018.08 – 2024.04)</span>
+            </li>
+            <li class="sub-list">
+              <span class="ko">· 대검찰청 반부패강력부 자금추적팀</span>
+              <span class="en">· Financial Tracing Team, Anti-Corruption &amp; Violent Crime Dept., Supreme Prosecutors' Office</span>
+            </li>
+            <li class="sub-list">
+              <span class="ko">· 부산지검 마약수사과 다크웹수사팀</span>
+              <span class="en">· Dark Web Investigation Team, Narcotics Division, Busan District Prosecutors' Office</span>
+            </li>
+            <li class="sub-list">
+              <span class="ko">· 서울동부지검 보이스피싱 합수단</span>
+              <span class="en">· Joint Voice Phishing Task Force, Seoul Eastern District Prosecutors' Office</span>
+            </li>
+            <li class="sub-list">
+              <span class="ko">· 인천지검 강력범죄형사부</span>
+              <span class="en">· Violent Crime Criminal Division, Incheon District Prosecutors' Office</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="profile-group">
+        <div class="group-label">
+          <span class="ko">정책</span>
+          <span class="en">Policy</span>
+        </div>
+        <div class="group-content">
+          <ul>
+            <li>
+              <span class="ko">현) 전주시 청년희망도시 정책위원회 부위원장</span>
+              <span class="en">Vice Chair, Youth Hope City Policy Committee, Jeonju City</span>
+            </li>
+            <li>
+              <span class="ko">전) 전주시 청년협의체 1기 위원</span>
+              <span class="en">Former Member (1st Term), Jeonju Youth Council</span>
+            </li>
+            <li>
+              <span class="ko">전) 제9기 전주시 청년희망단 부단장</span>
+              <span class="en">Former Vice Leader (9th Term), Jeonju Youth Hope Corps</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="profile-group">
+        <div class="group-label">
+          <span class="ko">언론</span>
+          <span class="en">Media</span>
+        </div>
+        <div class="group-content">
+          <ul>
+            <li>
+              <span class="ko">전) 전북일보 ‘청춘예찬’ 오피니언 칼럼니스트</span>
+              <span class="en">Former Opinion Columnist, Jeonbuk Ilbo ('Ode to Youth')</span>
+            </li>
+            <li>
+              <span class="ko">전) 우석대학교 신문사 편집장</span>
+              <span class="en">Former Editor-in-Chief, Woosuk University Press</span>
+            </li>
+            <li>
+              <span class="ko">전) 약사공론 제13기 청년기자단</span>
+              <span class="en">Former Youth Reporter (13th Term), KPANews (Korea Pharmaceutical Association)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="profile-group">
+        <div class="group-label">
+          <span class="ko">국제</span>
+          <span class="en">Global</span>
+        </div>
+        <div class="group-content">
+          <ul>
+            <li>
+              <span class="ko">2025 모의 유네스코 회의(MUNESCO) 사무국원 (2025.08.)</span>
+              <span class="en">Secretariat Member, 2025 Model UNESCO (MUNESCO) (Aug 2025)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 주요 수상 내역 (최신순) -->
+    <section class="section-card">
+      <h2 class="section-title">AWARDS</h2>
+      <ul class="award-list">
+        <!-- ※ 12월 22일 시상식 전 업로드 시 아래 li 블록 전체를 삭제했다가 시상식 이후 추가 -->
+        <li class="award-item award-major">
+          <span class="award-date">2026.12</span>
+          <div class="award-body">
+            <span class="award-title">
+              <span class="ko">2026 대한민국 인재상</span>
+              <span class="en">2026 Talent Award of Korea</span>
+            </span>
+            <span class="award-org">
+              <span class="ko">부총리 겸 교육부장관상 (대학·청년일반 분과)</span>
+              <span class="en">Deputy Prime Minister &amp; Minister of Education Award</span>
+            </span>
+          </div>
+        </li>
+
+        <li class="award-item">
+          <span class="award-date">2026.02</span>
+          <div class="award-body">
+            <span class="award-title">
+              <span class="ko">2025 빅데이터 가시화 분석 공모전 대상</span>
+              <span class="en">Grand Prize, 2025 Big Data Visualization &amp; Analysis Contest</span>
+            </span>
+            <span class="award-org">
+              <span class="ko">우석대학교 총장상</span>
+              <span class="en">President of Woosuk University Award</span>
+            </span>
+          </div>
+        </li>
+
+        <li class="award-item">
+          <span class="award-date">2025.12</span>
+          <div class="award-body">
+            <span class="award-title">
+              <span class="ko">전북도내 대학연합 비즈니스 해커톤 대상</span>
+              <span class="en">Grand Prize, Jeonbuk Inter-University Business Hackathon</span>
+            </span>
+          </div>
+        </li>
+
+        <li class="award-item">
+          <span class="award-date">2025.12</span>
+          <div class="award-body">
+            <span class="award-title">
+              <span class="ko">2025 우석대학교 사회봉사경진대회 대상</span>
+              <span class="en">Grand Prize, 2025 Woosuk University Community Service Competition</span>
+            </span>
+            <span class="award-org">
+              <span class="ko">우석대학교 총장상</span>
+              <span class="en">President of Woosuk University Award</span>
+            </span>
+          </div>
+        </li>
+
+        <li class="award-item">
+          <span class="award-date">2025.11</span>
+          <div class="award-body">
+            <span class="award-title">
+              <span class="ko">2025 청년 임팩트 창업 아이디어 챌린지 우수상</span>
+              <span class="en">Excellence Award, 2025 Youth Impact Startup Idea Challenge</span>
+            </span>
+            <span class="award-org">
+              <span class="ko">한국임업진흥원장상</span>
+              <span class="en">President of Korea Forestry Promotion Institute Award</span>
+            </span>
+          </div>
+        </li>
+
+        <li class="award-item">
+          <span class="award-date">2025.11</span>
+          <div class="award-body">
+            <span class="award-title">
+              <span class="ko">2025 전주시 청년 정책 아이디어 발표회 최우수상 · 활동 유공 표창</span>
+              <span class="en">First Prize &amp; Meritorious Service Citation, 2025 Jeonju Youth Policy Idea Competition</span>
+            </span>
+            <span class="award-org">
+              <span class="ko">전주시장상 · 전주시장 표창</span>
+              <span class="en">Mayor of Jeonju Awards</span>
+            </span>
+          </div>
+        </li>
+
+        <li class="award-item">
+          <span class="award-date">2025.11</span>
+          <div class="award-body">
+            <span class="award-title">
+              <span class="ko">제12회 이가탄 한국약사문학상 청년문학상</span>
+              <span class="en">Youth Literature Award, 12th Igatan Korean Pharmacist Literature Awards</span>
+            </span>
+          </div>
+        </li>
+
+        <li class="award-item">
+          <span class="award-date">2025.10</span>
+          <div class="award-body">
+            <span class="award-title">
+              <span class="ko">2025 GIF 글로벌 창업 아이디어 경진대회 우수상</span>
+              <span class="en">Excellence Award, 2025 Global Innovator Festa (GIF) Startup Idea Competition</span>
+            </span>
+            <span class="award-org">
+              <span class="ko">대구광역시장상</span>
+              <span class="en">Mayor of Daegu Metropolitan City Award</span>
+            </span>
+          </div>
+        </li>
+
+        <li class="award-item">
+          <span class="award-date">2025.09</span>
+          <div class="award-body">
+            <span class="award-title">
+              <span class="ko">제2회 DDM Union 청년 창업 아이디어 챌린지 우수상</span>
+              <span class="en">Excellence Award, 2nd DDM Union Youth Startup Idea Challenge</span>
+            </span>
+            <span class="award-org">
+              <span class="ko">경희대학교 총장상</span>
+              <span class="en">President of Kyung Hee University Award</span>
+            </span>
+          </div>
+        </li>
+
+        <li class="award-item">
+          <span class="award-date">2025.08</span>
+          <div class="award-body">
+            <span class="award-title">
+              <span class="ko">제6회 전국 Y톤 아이디어 경진대회 표창</span>
+              <span class="en">Commendation, 6th National Y-Thon Idea Competition</span>
+            </span>
+            <span class="award-org">
+              <span class="ko">국회 교육위원장 표창</span>
+              <span class="en">Chair of the Education Committee, National Assembly of Korea</span>
+            </span>
+          </div>
+        </li>
+
+        <li class="award-item">
+          <span class="award-date">2025.08</span>
+          <div class="award-body">
+            <span class="award-title">
+              <span class="ko">2025 전주 ICT이노베이션스퀘어 디지털 아이디어 공모전 특별상</span>
+              <span class="en">Special Award, 2025 Jeonju ICT Innovation Square Digital Idea Contest</span>
+            </span>
+            <span class="award-org">
+              <span class="ko">(재)전주정보문화산업진흥원장상</span>
+              <span class="en">President of Jeonju IT&amp;CT Industry Promotion Agency Award</span>
+            </span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 언론 인터뷰 및 기사 -->
+    <section class="section-card">
+      <h2 class="section-title">MEDIA</h2>
+
+      <a class="article-link" href="https://www.kpanews.co.kr/news/articleView.html?idxno=527337" target="_blank" rel="noopener noreferrer">
+        <div class="article-meta">
+          <span class="ko">약사공론 단독 인터뷰 · 2025.10.15</span>
+          <span class="en">KPANews Exclusive Interview · Oct 15, 2025 (KR)</span>
+        </div>
+        <div class="article-title">
+          <span class="ko">‘마약수사관에서 약사로’ 새내기 약학도의 꿈</span>
+          <span class="en">From Narcotics Investigator to Pharmacist: A Pharmacy Student's New Chapter</span>
+        </div>
+      </a>
+
+      <a class="article-link" href="https://blog.naver.com/woosukuni/224221150800" target="_blank" rel="noopener noreferrer">
+        <div class="article-meta">
+          <span class="ko">우석소식 148호 프로파일 · 2026.03.18</span>
+          <span class="en">Woosuk University Magazine Issue 148 · Mar 18, 2026 (KR)</span>
+        </div>
+        <div class="article-title">
+          <span class="ko">‘마약수사관에서 약학도로’ 윤서원(약학과 2년)</span>
+          <span class="en">From Narcotics Investigator to Pharmacy Student: Yoon Seowon</span>
+        </div>
+      </a>
+
+      <a class="article-link" href="https://www.kpanews.co.kr/news/articleView.html?idxno=265156" target="_blank" rel="noopener noreferrer">
+        <div class="article-meta">
+          <span class="ko">약사공론 청년기자단 기고 · 2025.11.18</span>
+          <span class="en">KPANews Feature Article · Nov 18, 2025 (KR)</span>
+        </div>
+        <div class="article-title">
+          <span class="ko">‘진상 환자’ 대응법, AI에게 배운다</span>
+          <span class="en">Learning to Handle Difficult Patients from AI</span>
+        </div>
+      </a>
+
+      <a class="article-link" href="https://www.kpanews.co.kr/news/articleView.html?idxno=532486" target="_blank" rel="noopener noreferrer">
+        <div class="article-meta">
+          <span class="ko">약사공론 청년기자단 기획기사 · 2026.04.13</span>
+          <span class="en">KPANews Feature Article · Apr 13, 2026 (KR)</span>
+        </div>
+        <div class="article-title">
+          <span class="ko">“새로운 엘도라도를 찾아라” 창업에 도전하는 예비약사들</span>
+          <span class="en">In Search of a New El Dorado: Student Pharmacists Venturing into Startups</span>
+        </div>
+      </a>
+    </section>
+
+    <!-- 전북일보 오피니언 칼럼 (최신순) -->
+    <section class="section-card">
+      <h2 class="section-title">COLUMNS</h2>
+
+      <a class="article-link" href="https://v.daum.net/v/fVr7522ump?f=p" target="_blank" rel="noopener noreferrer">
+        <div class="article-meta">
+          <span class="ko">전북일보 [청춘예찬] · 2026.06.11</span>
+          <span class="en">Jeonbuk Ilbo [Ode to Youth] · Jun 11, 2026 (KR)</span>
+        </div>
+        <div class="article-title">
+          <span class="ko">실패도 청춘의 일부다</span>
+          <span class="en">Failure Is Also Part of Youth</span>
+        </div>
+      </a>
+
+      <a class="article-link" href="https://www.jjan.kr/article/20260512500520" target="_blank" rel="noopener noreferrer">
+        <div class="article-meta">
+          <span class="ko">전북일보 [청춘예찬] · 2026.05.14</span>
+          <span class="en">Jeonbuk Ilbo [Ode to Youth] · May 14, 2026 (KR)</span>
+        </div>
+        <div class="article-title">
+          <span class="ko">도와주는 사람은 왜 늘 부족한가</span>
+          <span class="en">Why Are Those Who Help Always in Short Supply?</span>
+        </div>
+      </a>
+
+      <a class="article-link" href="https://www.jjan.kr/article/20260407500030" target="_blank" rel="noopener noreferrer">
+        <div class="article-meta">
+          <span class="ko">전북일보 [청춘예찬] · 2026.04.09</span>
+          <span class="en">Jeonbuk Ilbo [Ode to Youth] · Apr 9, 2026 (KR)</span>
+        </div>
+        <div class="article-title">
+          <span class="ko">우리는 언제부터 혼자가 되었을까</span>
+          <span class="en">Since When Have We Been Alone?</span>
+        </div>
+      </a>
+
+      <a class="article-link" href="https://www.jjan.kr/article/20260309500285" target="_blank" rel="noopener noreferrer">
+        <div class="article-meta">
+          <span class="ko">전북일보 [청춘예찬] · 2026.03.12</span>
+          <span class="en">Jeonbuk Ilbo [Ode to Youth] · Mar 12, 2026 (KR)</span>
+        </div>
+        <div class="article-title">
+          <span class="ko">예방은 왜 늘 나중이 되는가</span>
+          <span class="en">Why Does Prevention Always Come Last?</span>
+        </div>
+      </a>
+
+      <a class="article-link" href="https://www.jjan.kr/article/20260209500356" target="_blank" rel="noopener noreferrer">
+        <div class="article-meta">
+          <span class="ko">전북일보 [청춘예찬] · 2026.02.12</span>
+          <span class="en">Jeonbuk Ilbo [Ode to Youth] · Feb 12, 2026 (KR)</span>
+        </div>
+        <div class="article-title">
+          <span class="ko">처벌은 누구를 보호하는가</span>
+          <span class="en">Who Does Punishment Protect?</span>
+        </div>
+      </a>
+
+      <a class="article-link" href="https://www.jjan.kr/article/20260112500533" target="_blank" rel="noopener noreferrer">
+        <div class="article-meta">
+          <span class="ko">전북일보 [청춘예찬] · 2026.01.15</span>
+          <span class="en">Jeonbuk Ilbo [Ode to Youth] · Jan 15, 2026 (KR)</span>
+        </div>
+        <div class="article-title">
+          <span class="ko">투약자는 언제부터 위험해지는가</span>
+          <span class="en">When Does a Drug User Begin to Cross into Danger?</span>
+        </div>
+      </a>
+    </section>
+
+    <footer>
+      © 2026 Yoon Seowon. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    let currentLang = 'ko';
+
+    function setLang(lang) {
+      currentLang = lang;
+      const isEn = lang === 'en';
+      document.body.classList.toggle('lang-en', isEn);
+      document.documentElement.lang = lang;
+      document.getElementById('btn-ko').classList.toggle('active', !isEn);
+      document.getElementById('btn-en').classList.toggle('active', isEn);
+      document.title = isEn ? 'Yoon Seowon | Profile' : '윤서원 | Yoon Seowon';
+    }
+
+    function downloadVCard() {
+      const profileUrl = window.location.href;
+      const isEn = currentLang === 'en';
+
+      const vcardLines = isEn
+        ? [
+            'BEGIN:VCARD',
+            'VERSION:3.0',
+            'N;CHARSET=UTF-8:Yoon;Seowon;;;',
+            'FN;CHARSET=UTF-8:Yoon Seowon',
+            'ORG;CHARSET=UTF-8:Woosuk University College of Pharmacy',
+            'TITLE;CHARSET=UTF-8:Vice Chair, Youth Hope City Policy Committee (Jeonju City)',
+            'TEL;TYPE=CELL,VOICE:+82-10-9431-2997',
+            'EMAIL;TYPE=PREF,INTERNET:swaniyoon@gmail.com',
+            'URL:' + profileUrl,
+            'NOTE;CHARSET=UTF-8:Former Prosecution Investigator (2018-2024) | B.A. in Taxation, University of Seoul',
+            'END:VCARD'
+          ]
+        : [
+            'BEGIN:VCARD',
+            'VERSION:3.0',
+            'N;CHARSET=UTF-8:윤;서원;;;',
+            'FN;CHARSET=UTF-8:윤서원',
+            'ORG;CHARSET=UTF-8:우석대학교 약학과',
+            'TITLE;CHARSET=UTF-8:전주시 청년희망도시 정책위원회 부위원장',
+            'TEL;TYPE=CELL,VOICE:010-9431-2997',
+            'EMAIL;TYPE=PREF,INTERNET:swaniyoon@gmail.com',
+            'URL:' + profileUrl,
+            'NOTE;CHARSET=UTF-8:전) 검찰 수사관 (2018.08~2024.04) / 서울시립대학교 세무학과 졸업',
+            'END:VCARD'
+          ];
+
+      const blob = new Blob([vcardLines.join('\r\n')], {
+        type: 'text/vcard;charset=utf-8'
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = isEn ? 'Yoon_Seowon.vcf' : '윤서원.vcf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+  </script>
+</body>
+</html>
